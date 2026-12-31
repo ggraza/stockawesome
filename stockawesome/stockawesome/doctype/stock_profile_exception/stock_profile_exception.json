@@ -1,0 +1,51 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "feature",
+  "rule"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "feature",
+   "fieldtype": "Select",
+   "label": "Feature",
+   "options": "View Locations\nAdd and Edit Locations\nAuto Create Locations\nChange Location Codes\nDelete Locations\nPrint Labels\nView Item Locations\nEdit Item Locations\nImport Item Locations\nMove and Put Away\nCount Stock\nStart and Submit Audits\nReconcile Audits\nSee Stock Value\nLive View\nEdit Floor Plan\nHeatmaps\nTV Mode\nSee Alerts\nReplenish\nPick Routes\nAnalysis",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "rule",
+   "fieldtype": "Select",
+   "label": "Rule",
+   "options": "Allow\nDeny",
+   "default": "Allow",
+   "in_list_view": 1,
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "StockAwesome",
+ "name": "Stock Profile Exception",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

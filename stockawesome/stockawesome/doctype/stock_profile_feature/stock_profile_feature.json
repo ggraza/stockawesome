@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "feature",
+  "enabled",
+  "viewer",
+  "counter",
+  "storekeeper",
+  "supervisor",
+  "manager"
+ ],
+ "fields": [
+  {
+   "fieldname": "feature",
+   "fieldtype": "Data",
+   "label": "Feature",
+   "in_list_view": 1,
+   "read_only": 1,
+   "reqd": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "On",
+   "in_list_view": 1,
+   "default": "1",
+   "columns": 1
+  },
+  {
+   "fieldname": "viewer",
+   "fieldtype": "Check",
+   "label": "Viewer",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "counter",
+   "fieldtype": "Check",
+   "label": "Counter",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "storekeeper",
+   "fieldtype": "Check",
+   "label": "Storekeeper",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "supervisor",
+   "fieldtype": "Check",
+   "label": "Supervisor",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "manager",
+   "fieldtype": "Check",
+   "label": "Manager",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "StockAwesome",
+ "name": "Stock Profile Feature",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

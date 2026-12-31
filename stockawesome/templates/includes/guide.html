@@ -1,0 +1,73 @@
+<style>
+.sa-guide { --g-card: var(--card, var(--card-bg, #fff)); --g-ink: var(--ink, var(--text-color, #1f272e)); --g-soft: var(--soft, var(--text-muted, #687178)); --g-line: var(--line, var(--border-color, #d8dce3)); color: var(--g-ink); font-size: 13px; line-height: 1.55; display: grid; gap: 10px; max-width: 900px; }
+.sa-guide section { background: var(--g-card); border: 1px solid var(--g-line); border-radius: 10px; padding: 14px 18px; } .sa-guide h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: inherit; } .sa-guide p, .sa-guide li { margin: 0 0 4px; } .sa-guide ol, .sa-guide ul { margin: 0; padding-left: 20px; }
+</style>
+<div class="sa-guide">
+	<section><h3>{{ _("Search") }}</h3><p>{{ _("Type any words in any order, also parts of words: trad 7 p finds 786 TRADER AP. A supplier is found by phone, tax ID and contact too, an item by barcode, group and brand, a bin by building, floor, slot and bin.") }}</p></section>
+	<section><h3>{{ _("The four levels") }}</h3><p>{{ _("Building, Floor, Slot, Bin. Each location has a code made from all levels above it, such as MS-GF-A01-L2: Main Store, Ground Floor, slot A01, bin L2.") }}</p></section>
+	<section><h3>{{ _("Give items a location") }}</h3><ol>
+		<li>{{ _("Item Locations: choose company and warehouse. Scan the item, scan the bin, type Min and Max, press Enter. The next item can be scanned at once.") }}</li>
+		<li>{{ _("All Bins: choose a slot, and the item gets a row for every bin of it.") }}</li>
+		<li>{{ _("The star marks the primary bin. Stock is taken from it first.") }}</li>
+		<li>{{ _("Import: copy the rows in Excel and paste them. They are checked before anything is saved.") }}</li>
+	</ol></section>
+	<section><h3>{{ _("Location Ledger: quantity per bin") }}</h3><ul>
+		<li>{{ _("Warehouse quantity = all bins + Unassigned. Unassigned is stock that nobody has put into a bin yet.") }}</li>
+		<li>{{ _("Stock that comes in is Unassigned, or goes straight into the primary bin if the profile says so.") }}</li>
+		<li>{{ _("A sale, delivery or issue takes from the primary bin, then the other active bins, then blocked bins, then Unassigned. A cancelled document goes back to the same bins.") }}</li>
+		<li>{{ _("Moves between bins change nothing in ERPNext: no Stock Entry, no accounting.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Put away, find and move") }}</h3><ul>
+		<li>{{ _("Put Away lists what is Unassigned, with a proposal: the primary bin up to its maximum, then other bins of the item. Confirm one item or all.") }}</li>
+		<li>{{ _("Find and Move: scan an item to see its bins, or a bin, slot or floor to see its items. Move sends stock to another bin.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Live View: 2D and 3D") }}</h3><ul>
+		<li>{{ _("Every bin shows how full it is, by height and by colour: Empty, Low, Mid, High, Full. Changes appear by themselves.") }}</li>
+		<li>{{ _("How full: by the Capacity of the bin. Without one, by the Max Qty of its items. With neither, the bin has the colour of Stock. Click a bin to set its Capacity.") }}</li>
+		<li>{{ _("Click a level at the top to fade it out. Search an item to light up its bins, also on the other floors. Scan a bin to jump to it.") }}</li>
+		<li>{{ _("Red stripes: Blocked. Amber stripes: Quarantine. Amber corner: an item is below its Min Qty. Grey stripes: another warehouse has stock in this bin.") }}</li>
+		<li>{{ _("3D: drag to turn, right mouse button or two fingers to move, wheel or pinch to zoom. Phones start with 2D.") }}</li>
+		<li>{{ _("The pencil edits the floor plan: Arrange puts all slots in rows. Then drag them, set exact sizes in metres, and add walls, doors and areas.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Heatmaps and TV mode") }}</h3><ul>
+		<li>{{ _("Colour, on the Live View: colours the bins by movement, by how long nothing moved, by the last count, by stock value or by batch expiry. The stronger the colour, the more it stands out. The height still shows how full a bin is.") }}</li>
+		<li>{{ _("The monitor button starts the TV mode: full screen, one floor after the other, with the alerts and the time. Escape leaves it. For a monitor on the wall, make a user with the level Viewer and open /desk/stock-awesome/tv.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Pick Routes") }}</h3><ul>
+		<li>{{ _("Choose one or several open documents: Pick List, Sales Order, or the draft of a Delivery Note, Sales Invoice with Update Stock, or Stock Entry. You see those that you may read in ERPNext.") }}</li>
+		<li>{{ _("The list is in the order of the shortest walk, around the racks and walls of the floor plan, from the first door and back. Tick each line, or scan the item. The ticks are kept in this browser.") }}</li>
+		<li>{{ _("The bins are those from which the Location Ledger takes the stock when the document is submitted: the primary bin first, batches by expiry. Ticking does not change stock.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Analysis") }}</h3><ul>
+		<li>{{ _("Aisle Traffic: how often people pass each spot, worked out from the documents of the period and the shortest walk of each.") }}</li>
+		<li>{{ _("Replay: plays back what went in and out of the bins.") }}</li>
+		<li>{{ _("Slotting: which items should lie nearer to the start, because they are picked often. After moving the goods, press Done: the stock, Min, Max and Primary of both bins change places.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Alerts and Replenish") }}</h3><ul>
+		<li>{{ _("Alerts lists bins below Min or over Max, batches that expire, stock in blocked bins, stock without a bin and bins that must be counted. The days before expiry are set on the profile, and so is a daily summary by notification.") }}</li>
+		<li>{{ _("Replenish proposes how to fill a bin that is below its Min up to its Max: first with Unassigned stock, then from other bins, as far as these keep their own Min. Batches that expire first go first. Move the goods, then confirm.") }}</li>
+	</ul></section>
+	<section><h3>{{ _("Cycle Counts") }}</h3><p>{{ _("Instead of counting everything once a year, count a few bins every day. Bins with A items come round most often. Start count makes a Stock Audit of just the chosen bins. The days for A, B and C are set on the profile.") }}</p></section>
+	<section><h3>{{ _("Stock Audit") }}</h3><ol>
+		<li>{{ _("Press New Audit, choose the warehouse and scan the first item. The popup shows the existing quantity, and the total while you type. Set adds it to the row.") }}</li>
+		<li>{{ _("Scan a bin label first, and everything you scan goes into that bin. The location of a row can be changed by a click on it.") }}</li>
+		<li>{{ _("Add many items puts all items of an Item Group, a Supplier or a Storage Location in the table, ready to be counted.") }}</li>
+		<li>{{ _("Submit, then Reconcile. Only the rows of the table are corrected in ERPNext.") }}</li>
+	</ol><p>{{ _("On a phone, press the barcode button in the scan box to scan with the camera. The site must be opened with https.") }}</p></section>
+	<section><h3>{{ _("Audits by Bin") }}</h3><ol>
+		<li>{{ _("A Supervisor or Manager presses New Audit and picks the whole warehouse, or one building, floor, slot, bin or Item Group.") }}</li>
+		<li>{{ _("Counters open the audit, scan a bin and then the items in it. Several people can count at once, and every scan is saved immediately. Without a connection the scans wait on the device.") }}</li>
+		<li>{{ _("Bin done closes a bin. What should be in it and was not counted then counts as 0.") }}</li>
+		<li>{{ _("Not Counted shows what is still open. Differences shows Counted minus System: a shortage has a minus. Tick rows and press Count again to have them counted again.") }}</li>
+		<li>{{ _("Submit ends the counting. Reconcile makes the Stock Reconciliation in ERPNext, as a draft or submitted. Sales and purchases since the count are taken into account.") }}</li>
+	</ol><p>{{ _("In a blind count the counters see no system quantity. A Surprise Audit only shows the differences and never changes stock. To reconcile, a user also needs the permission for Stock Reconciliation in ERPNext.") }}</p></section>
+	<section><h3>{{ _("Create many locations at once") }}</h3><ol>
+		<li>{{ _("Press Auto Create, enter the building, floor, slots and bins, then Preview.") }}</li>
+		<li>{{ _("Change any slot or its bins in the preview. For example, give one slot five bins.") }}</li>
+		<li>{{ _("Confirm. Locations that exist already are skipped, so you can run it again to add slots.") }}</li>
+		<li>{{ _("Undo is on the Dashboard. It deletes what is not used yet.") }}</li>
+	</ol></section>
+	<section><h3>{{ _("Change codes later") }}</h3><p>{{ _("Change Codes on a building changes its series or short code. Every location inside, and every link to it, gets the new code. Print new labels afterwards.") }}</p></section>
+	<section><h3>{{ _("One building for several companies") }}</h3><p>{{ _("Allowed In is empty: every company and warehouse can use the building. Add rows to limit it. The floors, slots and bins follow their building.") }}</p></section>
+	<section><h3>{{ _("Status") }}</h3><p>{{ _("Blocked and Quarantine mark a location that should not be used for now. Disabled is for a location you no longer use.") }}</p></section>
+</div>

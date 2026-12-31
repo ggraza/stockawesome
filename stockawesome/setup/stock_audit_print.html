@@ -1,0 +1,38 @@
+<style>
+	.sa-print { font-size: 9.5pt; }
+	.sa-print h2 { margin: 0 0 2px; font-size: 16pt; }
+	.sa-print table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
+	.sa-print thead { display: table-header-group; }
+	.sa-print tr { page-break-inside: avoid; }
+	.sa-print .rows th, .sa-print .rows td { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; text-align: left; }
+	.sa-print .rows th { background: #eee; }
+	.sa-print .rows .n { text-align: right; white-space: nowrap; }
+	.sa-print .head td { padding: 1px 14px 1px 0; }
+	.sa-print small { color: #555; }
+	.sa-print .sign td { width: 33%; padding: 46px 24px 0 0; }
+	.sa-print .sign div { border-top: 1px solid #333; padding-top: 3px; }
+</style>
+{%- macro number(v) -%}{{ frappe.format_value(v, {"fieldtype": "Float"}) if v % 1 else "{:,.0f}".format(v) }}{%- endmacro %}
+<div class="sa-print">
+	<h2>{{ _("Stock Audit") }} {{ doc.name }}</h2>
+	<table class="head">
+		<tr><td><b>{{ _("Company") }}</b></td><td>{{ doc.company }}</td><td><b>{{ _("Date") }}</b></td><td>{{ doc.get_formatted("posting_date") }}</td></tr>
+		<tr><td><b>{{ _("Warehouse") }}</b></td><td>{{ doc.set_warehouse }}</td><td><b>{{ _("Status") }}</b></td><td>{{ _(doc.sa_status or "") }}</td></tr>
+		<tr><td><b>{{ _("Part") }}</b></td><td>{{ [doc.sa_scope or "", doc.desire_item_group or ""] | select | join(" · ") or _("Whole warehouse") }}</td><td><b>{{ _("Purpose") }}</b></td><td>{{ _(doc.purpose or "") }}</td></tr>
+		{% if doc.sa_reconciliation or doc.remarks %}<tr><td><b>{{ _("Stock Reconciliation") }}</b></td><td>{{ doc.sa_reconciliation or "" }}</td><td><b>{{ _("Remarks") }}</b></td><td>{{ doc.remarks or "" }}</td></tr>{% endif %}
+	</table>
+	<table class="rows">
+		<thead><tr><th>{{ _("Location") }}</th><th>{{ _("Item") }}</th><th class="n">{{ _("System") }}</th><th class="n">{{ _("Counted") }}</th><th class="n">{{ _("Difference") }}</th><th>{{ _("Counted By") }}</th><th>{{ _("Note") }}</th></tr></thead>
+		<tbody>{% for d in doc.items %}{% set diff = frappe.utils.flt(d.quantity_difference) %}
+			<tr><td>{{ d.storage_location or (_("In no bin") if doc.sa_ledger else "") }}</td><td>{{ d.item_name }}<br><small>{{ d.item_code }}{% if d.lot %} · {{ d.lot }}{% endif %}</small></td><td class="n">{{ number(d.actual_qty or 0) }}</td><td class="n">{{ number(d.qty or 0) }}</td><td class="n">{% if diff %}<b>{{ "+" if diff > 0 }}{{ number(diff) }}</b>{% endif %}</td><td>{{ d.counted_by or "" }}</td><td>{{ d.sa_note or "" }}</td></tr>
+		{% endfor %}</tbody>
+	</table>
+	{% if doc.remaining_items %}
+	<b>{{ _("Not counted") }}</b>
+	<table class="rows">
+		<thead><tr><th>{{ _("Location") }}</th><th>{{ _("Item") }}</th><th class="n">{{ _("System") }}</th></tr></thead>
+		<tbody>{% for d in doc.remaining_items %}<tr><td>{{ d.storage_location or (_("In no bin") if doc.sa_ledger else "") }}</td><td>{{ d.item_name }}<br><small>{{ d.item_code }}{% if d.lot %} · {{ d.lot }}{% endif %}</small></td><td class="n">{{ number(d.actual_qty or 0) }}</td></tr>{% endfor %}</tbody>
+	</table>
+	{% endif %}
+	<table class="sign"><tr><td><div>{{ _("Counted By") }}</div></td><td><div>{{ _("Checked By") }}</div></td><td><div>{{ _("Approved By") }}</div></td></tr></table>
+</div>

@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "theme",
+  "template",
+  "cb1",
+  "sidebar_style",
+  "navbar_style",
+  "hidden_buttons",
+  "sa_help_tab",
+  "sa_help"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "theme",
+   "fieldtype": "Select",
+   "label": "Theme",
+   "options": "\nDefault\nOcean Blue\nMidnight Dark\nEmerald Green\nRoyal Purple\nModern Graphite\nWarm Sunrise\nTeal Elegance\nRuby Red\nIndigo Pro\nCopper Luxury\nSlate Professional\nTerracotta\nArctic Blue\nOlive Nature\nRose Pink\nDeep Space\nHigh Contrast\nLow Light\nKhaki Desert\nSaffron\nMint Fresh\nCharcoal Gold",
+   "in_list_view": 1,
+   "description": "Blank = default of the Stock Profile"
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Select",
+   "label": "Template",
+   "options": "\nModern\nClassic\nCompact\nFlat"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sidebar_style",
+   "fieldtype": "Select",
+   "label": "Sidebar",
+   "options": "\nDark\nLight\nColored\nFloating\nIcons Only\nTop Menu"
+  },
+  {
+   "fieldname": "navbar_style",
+   "fieldtype": "Select",
+   "label": "Navbar",
+   "options": "\nLight\nDark\nColored\nGradient"
+  },
+  {
+   "fieldname": "hidden_buttons",
+   "fieldtype": "Small Text",
+   "label": "Hidden Buttons"
+  },
+  {
+   "fieldname": "sa_help_tab",
+   "fieldtype": "Tab Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "sa_help",
+   "fieldtype": "HTML",
+   "label": "Help",
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "StockAwesome",
+ "name": "Stock User Preference",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:user",
+ "naming_rule": "By fieldname"
+}

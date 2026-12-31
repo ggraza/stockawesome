@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "brand_section",
+  "brand_prefix",
+  "brand_name",
+  "cb1",
+  "brand_logo",
+  "logo_width",
+  "sa_help_tab",
+  "sa_help"
+ ],
+ "fields": [
+  {
+   "fieldname": "brand_section",
+   "fieldtype": "Section Break",
+   "label": "White Label",
+   "description": "Your own name and logo instead of StockAwesome. Blank = StockAwesome."
+  },
+  {
+   "fieldname": "brand_prefix",
+   "fieldtype": "Data",
+   "label": "Brand Prefix",
+   "length": 6,
+   "description": "Short text in the logo box when there is no logo, e.g. RMS"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "description": "Shown in the menu, the browser tab and the apps screen"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Brand Logo"
+  },
+  {
+   "fieldname": "logo_width",
+   "fieldtype": "Int",
+   "label": "Logo Width",
+   "default": "32",
+   "non_negative": 1,
+   "description": "In pixels, 16 to 160"
+  },
+  {
+   "fieldname": "sa_help_tab",
+   "fieldtype": "Tab Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "sa_help",
+   "fieldtype": "HTML",
+   "label": "Help",
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "StockAwesome",
+ "name": "StockAwesome Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "track_changes": 1
+}

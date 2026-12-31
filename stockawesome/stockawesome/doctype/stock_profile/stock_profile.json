@@ -1,0 +1,523 @@
+{
+ "actions": [],
+ "creation": "2026-12-31 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "company",
+  "cb1",
+  "disabled",
+  "sb_companies",
+  "companies",
+  "warehouses",
+  "users_tab",
+  "users",
+  "exceptions",
+  "features_tab",
+  "features",
+  "sb_stock",
+  "use_location_ledger",
+  "incoming_to",
+  "allow_all_bins",
+  "cb_stock",
+  "allow_batch_serial",
+  "sb_audit",
+  "audit_form",
+  "audit_bins",
+  "camera_scan",
+  "blind_count",
+  "cb_audit",
+  "audit_price_list",
+  "sb_live",
+  "live_3d",
+  "cb_live",
+  "low_until",
+  "mid_until",
+  "high_until",
+  "tv_seconds",
+  "sb_alerts",
+  "expiry_days",
+  "daily_alerts",
+  "cb_alerts",
+  "cycle_a",
+  "cycle_b",
+  "cycle_c",
+  "locations_tab",
+  "sb_auto",
+  "auto_create",
+  "sb_series",
+  "code_pattern",
+  "series_example",
+  "cb_series",
+  "slot_digits",
+  "sb_defaults",
+  "default_slots",
+  "default_positions",
+  "cb_defaults",
+  "default_bins",
+  "bin_prefix",
+  "sb_labels",
+  "label_size",
+  "cb_labels",
+  "label_code",
+  "look_tab",
+  "look_section",
+  "default_theme",
+  "default_template",
+  "cb_look",
+  "default_sidebar",
+  "default_navbar",
+  "allow_look_change",
+  "sa_help_tab",
+  "sa_help"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb_companies",
+   "fieldtype": "Section Break",
+   "label": "Allowed Companies and Warehouses",
+   "description": "No company = only the default company. No warehouse = all warehouses of those companies. A group warehouse allows everything under it."
+  },
+  {
+   "fieldname": "companies",
+   "fieldtype": "Table",
+   "label": "Allowed Companies",
+   "options": "Stock Profile Company"
+  },
+  {
+   "fieldname": "warehouses",
+   "fieldtype": "Table",
+   "label": "Allowed Warehouses",
+   "options": "Stock Profile Warehouse"
+  },
+  {
+   "fieldname": "users_tab",
+   "fieldtype": "Tab Break",
+   "label": "Users"
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table",
+   "label": "Users",
+   "options": "Stock Profile User",
+   "description": "Nobody else can open the screen. Only Administrator sees every profile."
+  },
+  {
+   "fieldname": "exceptions",
+   "fieldtype": "Table",
+   "label": "Exceptions for Single Users",
+   "options": "Stock Profile Exception",
+   "description": "Wins over the access level. A feature that is switched off stays off for everybody."
+  },
+  {
+   "fieldname": "features_tab",
+   "fieldtype": "Tab Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Table",
+   "label": "Features",
+   "options": "Stock Profile Feature",
+   "description": "On = the feature exists in this profile. Tick the access levels that may use it."
+  },
+  {
+   "fieldname": "sb_stock",
+   "fieldtype": "Section Break",
+   "label": "Stock",
+   "description": "For the warehouses of this profile. Two profiles with the same warehouse need the same settings here."
+  },
+  {
+   "fieldname": "use_location_ledger",
+   "fieldtype": "Check",
+   "label": "Location Ledger (live quantity per bin)",
+   "default": "1",
+   "description": "Off = locations only: no quantity per bin, no moves and no putaway"
+  },
+  {
+   "fieldname": "incoming_to",
+   "fieldtype": "Select",
+   "label": "Incoming Stock goes to",
+   "options": "Unassigned\nPrimary Bin",
+   "default": "Unassigned",
+   "depends_on": "use_location_ledger",
+   "description": "Unassigned = waits on the Put Away screen. Primary Bin = straight into the primary bin of the item"
+  },
+  {
+   "fieldname": "allow_all_bins",
+   "fieldtype": "Check",
+   "label": "Allow Item in All Bins of a Slot",
+   "default": "1",
+   "description": "Shows All Bins when an item is given a location"
+  },
+  {
+   "fieldname": "cb_stock",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_batch_serial",
+   "fieldtype": "Check",
+   "label": "Batch and Serial Items",
+   "description": "On = these items can have locations, with a quantity per batch or serial number in each bin"
+  },
+  {
+   "fieldname": "sb_audit",
+   "fieldtype": "Section Break",
+   "label": "Stock Audit"
+  },
+  {
+   "fieldname": "audit_form",
+   "fieldtype": "Check",
+   "label": "Stock Audit Form",
+   "default": "1",
+   "description": "The audit as a table of items, like a Purchase Receipt: scan, or add by Item Group, Supplier or Storage Location"
+  },
+  {
+   "fieldname": "audit_bins",
+   "fieldtype": "Check",
+   "label": "Audits by Bin",
+   "default": "1",
+   "description": "The other way to count: bin after bin. Off = this screen is not shown, and Cycle Counts open in the form"
+  },
+  {
+   "fieldname": "camera_scan",
+   "fieldtype": "Check",
+   "label": "Scan with the Camera",
+   "default": "1",
+   "description": "Shows a camera button beside the scan boxes, for phones and tablets. The site must run on https"
+  },
+  {
+   "fieldname": "blind_count",
+   "fieldtype": "Check",
+   "label": "Blind Count",
+   "default": "1",
+   "description": "Default of a new audit. Counters do not see the system quantity; whoever may submit audits does"
+  },
+  {
+   "fieldname": "cb_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "audit_price_list",
+   "fieldtype": "Link",
+   "label": "Price List of Audits",
+   "options": "Price List",
+   "description": "For Rate and Amount of an audit. Blank = valuation rate"
+  },
+  {
+   "fieldname": "sb_live",
+   "fieldtype": "Section Break",
+   "label": "Live View",
+   "description": "A bin is as full as its Capacity says. Without a Capacity: as the Max Qty of its items says."
+  },
+  {
+   "fieldname": "live_3d",
+   "fieldtype": "Check",
+   "label": "3D View",
+   "default": "1",
+   "description": "Off = only the 2D plan. Phones always start with 2D"
+  },
+  {
+   "fieldname": "cb_live",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "low_until",
+   "fieldtype": "Percent",
+   "label": "Low up to",
+   "default": "35",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "mid_until",
+   "fieldtype": "Percent",
+   "label": "Mid up to",
+   "default": "70",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "high_until",
+   "fieldtype": "Percent",
+   "label": "High up to",
+   "default": "95",
+   "non_negative": 1,
+   "description": "Above this a bin is Full"
+  },
+  {
+   "fieldname": "tv_seconds",
+   "fieldtype": "Int",
+   "label": "TV Mode: seconds per floor",
+   "default": "20",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "sb_alerts",
+   "fieldtype": "Section Break",
+   "label": "Alerts and Cycle Counts",
+   "description": "A class: the items with 80 % of what goes out of the warehouse by value. B class: the next 15 %. C class: the rest. A bin is as strict as its strictest item."
+  },
+  {
+   "fieldname": "expiry_days",
+   "fieldtype": "Int",
+   "label": "Warn of Expiry (days before)",
+   "default": "30",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "daily_alerts",
+   "fieldtype": "Check",
+   "label": "Daily Summary",
+   "description": "Every morning a notification for each user of this profile who may see alerts, when there is something to do"
+  },
+  {
+   "fieldname": "cb_alerts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cycle_a",
+   "fieldtype": "Int",
+   "label": "Count A bins every (days)",
+   "default": "30",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cycle_b",
+   "fieldtype": "Int",
+   "label": "Count B bins every (days)",
+   "default": "90",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "cycle_c",
+   "fieldtype": "Int",
+   "label": "Count C bins every (days)",
+   "default": "180",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "locations_tab",
+   "fieldtype": "Tab Break",
+   "label": "Locations"
+  },
+  {
+   "fieldname": "sb_auto",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "auto_create",
+   "fieldtype": "Button",
+   "label": "Auto Create Locations"
+  },
+  {
+   "fieldname": "sb_series",
+   "fieldtype": "Section Break",
+   "label": "Location Series",
+   "description": "Used for new buildings. An existing building keeps its own series until you change it with Change Codes on the screen."
+  },
+  {
+   "fieldname": "code_pattern",
+   "fieldtype": "Data",
+   "label": "Series",
+   "default": "{building}-{floor}-{slot}-{bin}",
+   "reqd": 1,
+   "description": "Keep the four words in this order. You can change what is between, before and after them, e.g. WH.{building}.{floor}.{slot}.{bin}"
+  },
+  {
+   "fieldname": "series_example",
+   "fieldtype": "Data",
+   "label": "Example",
+   "read_only": 1,
+   "is_virtual": 0,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_series",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slot_digits",
+   "fieldtype": "Select",
+   "label": "Slot Number Digits",
+   "options": "1\n2\n3",
+   "default": "2",
+   "description": "1 = A1, 2 = A01, 3 = A001"
+  },
+  {
+   "fieldname": "sb_defaults",
+   "fieldtype": "Section Break",
+   "label": "Defaults of Auto Create",
+   "description": "Only what the popup starts with. The user can change everything there before creating."
+  },
+  {
+   "fieldname": "default_slots",
+   "fieldtype": "Data",
+   "label": "Slots",
+   "default": "A-H, X, Y, Z"
+  },
+  {
+   "fieldname": "default_positions",
+   "fieldtype": "Int",
+   "label": "Positions per Slot Letter",
+   "default": "1",
+   "non_negative": 1,
+   "description": "3 = A01, A02, A03. 0 = letters only: A, B, C"
+  },
+  {
+   "fieldname": "cb_defaults",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_bins",
+   "fieldtype": "Int",
+   "label": "Bins per Slot",
+   "default": "3",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "bin_prefix",
+   "fieldtype": "Data",
+   "label": "Bin Prefix",
+   "default": "L",
+   "length": 5
+  },
+  {
+   "fieldname": "sb_labels",
+   "fieldtype": "Section Break",
+   "label": "Bin Labels"
+  },
+  {
+   "fieldname": "label_size",
+   "fieldtype": "Select",
+   "label": "Label Size",
+   "options": "100 x 50 mm\n70 x 37 mm (A4, 24 per sheet)\n50 x 25 mm",
+   "default": "100 x 50 mm"
+  },
+  {
+   "fieldname": "cb_labels",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "label_code",
+   "fieldtype": "Select",
+   "label": "Code on Label",
+   "options": "QR Code\nBarcode (Code 128)",
+   "default": "QR Code"
+  },
+  {
+   "fieldname": "look_tab",
+   "fieldtype": "Tab Break",
+   "label": "Look"
+  },
+  {
+   "fieldname": "look_section",
+   "fieldtype": "Section Break",
+   "label": "Default Look",
+   "description": "What users of this profile see until they choose their own under My Settings."
+  },
+  {
+   "fieldname": "default_theme",
+   "fieldtype": "Select",
+   "label": "Theme",
+   "options": "Default\nOcean Blue\nMidnight Dark\nEmerald Green\nRoyal Purple\nModern Graphite\nWarm Sunrise\nTeal Elegance\nRuby Red\nIndigo Pro\nCopper Luxury\nSlate Professional\nTerracotta\nArctic Blue\nOlive Nature\nRose Pink\nDeep Space\nHigh Contrast\nLow Light\nKhaki Desert\nSaffron\nMint Fresh\nCharcoal Gold",
+   "default": "Default"
+  },
+  {
+   "fieldname": "default_template",
+   "fieldtype": "Select",
+   "label": "Template",
+   "options": "Modern\nClassic\nCompact\nFlat",
+   "default": "Modern"
+  },
+  {
+   "fieldname": "cb_look",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_sidebar",
+   "fieldtype": "Select",
+   "label": "Sidebar",
+   "options": "Dark\nLight\nColored\nFloating\nIcons Only\nTop Menu",
+   "default": "Dark"
+  },
+  {
+   "fieldname": "default_navbar",
+   "fieldtype": "Select",
+   "label": "Navbar",
+   "options": "Light\nDark\nColored\nGradient",
+   "default": "Light"
+  },
+  {
+   "fieldname": "allow_look_change",
+   "fieldtype": "Check",
+   "label": "Users may choose their own look",
+   "default": "1"
+  },
+  {
+   "fieldname": "sa_help_tab",
+   "fieldtype": "Tab Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "sa_help",
+   "fieldtype": "HTML",
+   "label": "Help",
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "StockAwesome",
+ "name": "Stock Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "prompt",
+ "naming_rule": "Set by user",
+ "track_changes": 1
+}
